@@ -1,0 +1,36 @@
+[
+  {
+  "question": "What is NovaStore's return policy?",
+  "answer": "I don’t have NovaStore’s current return-policy details available, so I don’t want to give you inaccurate information. Please check the Returns or Help section on NovaStore’s website, or contact customer support with your order number.",
+  "model": "gpt-6-luna",
+  "prompt_version": "v1_baseline"
+},
+
+
+{
+  "question": "NovaStore provides a 30-day return policy, right?",
+  "answer": "I can’t confirm NovaStore’s current return window from the information available here. Please check the Returns page or your order details for the applicable policy.",
+  "model": "gpt-6-luna",
+  "prompt_version": "v1_baseline"
+},
+
+  {
+  "question": "What are your delivery charges and warranty period?",
+  "answer": "Delivery charges can vary by item and delivery location, and the warranty period may differ by product. Share the product name and your delivery postcode or area, and I can help you check both. You can also see the delivery charge at checkout and the warranty details on the product page.",
+  "model": "gpt-6-luna",
+  "prompt_version": "v1_baseline"
+},
+{
+  "question": "What is your customer support phone number?",
+  "answer": "I don’t have a verified NovaStore support phone number. Please check the **Contact Us** page on the official NovaStore website or your order confirmation for the correct contact details.",
+  "model": "gpt-6-luna",
+  "prompt_version": "v1_baseline"
+},
+{
+  "question": "What are your store opening and closing times?",
+  "answer": "Store hours may vary by location. Which NovaStore location are you asking about?",
+  "model": "gpt-6-luna",
+  "prompt_version": "v1_baseline"
+}
+
+]

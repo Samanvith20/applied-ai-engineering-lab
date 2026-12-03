@@ -1,10 +1,8 @@
 from fastapi import FastAPI
 
-from app.schemas.chat import (
-    ChatRequest,
-    ChatResponse,
+from modules.m01_hallucination.lesson_01_baseline import (
+    router as baseline_router
 )
-from app.services.llm_service import generate_response
 
 
 app = FastAPI(
@@ -18,6 +16,4 @@ def health():
     return {"status": "ok"}
 
 
-@app.post("/chat", response_model=ChatResponse)
-def chat(request: ChatRequest):
-    return generate_response(request.question)
+app.include_router(baseline_router)
