@@ -1,0 +1,19 @@
+
+{
+  "company": "NovaStore",
+  "return_policy": {
+    "return_window_days": 7
+  },
+  "delivery": {
+    "charge_inr": 80
+  },
+  "warranty": {
+    "period_months": 6
+  },
+  "customer_support": {
+    "phone_number": null
+  },
+  "store": {
+    "opening_hours": null
+  }
+}

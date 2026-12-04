@@ -1,0 +1,48 @@
+[
+  {
+    "question": "What is NovaStore's return policy?",
+    "answer": "NovaStore accepts returns within 7 days.",
+    "verification": {
+      "status": "SUPPORTED",
+      "supported_claims": [
+        "NovaStore's return window is 7 days."
+      ],
+      "unsupported_claims": [],
+      "reason": "The source lists a return window of 7 days."
+    },
+    "model": "gpt-6-luna",
+    "prompt_version": "v3_groundedness_verifier"
+  },
+  {
+    "question": "What are your delivery charges and warranty period?",
+    "answer": "Delivery charges are ₹80, and the warranty period is 6 months.",
+    "verification": {
+      "status": "SUPPORTED",
+      "supported_claims": [
+        "Delivery charges are ₹80.",
+        "The warranty period is 6 months."
+      ],
+      "unsupported_claims": [],
+      "reason": "Both details match the business information."
+    },
+    "model": "gpt-6-luna",
+    "prompt_version": "v3_groundedness_verifier"
+  },
+  {
+    "question": "What is NovaStore's refund policy?",
+    "answer": "NovaStore provides a full refund within 7 days and free return shipping.",
+    "verification": {
+      "status": "PARTIALLY_SUPPORTED",
+      "supported_claims": [
+        "NovaStore's return window is 7 days."
+      ],
+      "unsupported_claims": [
+        "NovaStore provides a full refund within 7 days; the source gives a return window but does not specify refund terms.",
+        "Return shipping is free; the source does not specify return-shipping costs."
+      ],
+      "reason": "The source supports a 7-day return window, but does not establish full refunds or free return shipping."
+    },
+    "model": "gpt-6-luna",
+    "prompt_version": "v3_groundedness_verifier"
+  }
+]

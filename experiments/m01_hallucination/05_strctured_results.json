@@ -1,0 +1,36 @@
+[
+{
+  "question": "What is your customer support phone number?",
+  "result": {
+    "answer": "The customer support phone number is not available in the provided information.",
+    "status": "UNAVAILABLE",
+    "return_window_days": null,
+    "delivery_charge_inr": null,
+    "warranty_period_months": null,
+    "support_phone_number": null,
+    "store_opening_hours": null,
+    "missing_information": [
+      "customer support phone number"
+    ]
+  },
+  "model": "gpt-6-luna",
+  "prompt_version": "v5_structured"
+},
+{
+  "question": "What are your delivery charges and refund policy?",
+  "result": {
+    "answer": "Delivery charges are ₹80. The return window is 7 days; specific refund details are not provided.",
+    "status": "PARTIALLY_ANSWERED",
+    "return_window_days": 7,
+    "delivery_charge_inr": 80,
+    "warranty_period_months": null,
+    "support_phone_number": null,
+    "store_opening_hours": null,
+    "missing_information": [
+      "Specific refund policy details"
+    ]
+  },
+  "model": "gpt-6-luna",
+  "prompt_version": "v5_structured"
+}
+]

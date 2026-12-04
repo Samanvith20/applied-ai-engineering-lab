@@ -1,0 +1,20 @@
+[
+{
+  "question": "What is NovaStore's return policy?",
+  "answer": "NovaStore accepts returns within 7 days. Further details about the return policy aren’t available.",
+  "model": "gpt-6-luna",
+  "prompt_version": "v4_abstention"
+}
+,{
+  "question": "What is your customer support phone number?",
+  "answer": "NovaStore’s customer support phone number is unavailable.",
+  "model": "gpt-6-luna",
+  "prompt_version": "v4_abstention"
+},
+{
+  "question": "What are your delivery charges and refund policy?",
+  "answer": "Delivery charges are ₹80. Returns are accepted within 7 days, but specific refund terms are unavailable.",
+  "model": "gpt-6-luna",
+  "prompt_version": "v4_abstention"
+}
+]
