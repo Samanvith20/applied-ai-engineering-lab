@@ -1,0 +1,138 @@
+{
+  "dataset_name": "m02_minimal_customer_support_eval",
+  "version": "1.0",
+  "description": "Small, low-cost learning dataset covering core LLM evaluation dimensions.",
+  "field_definitions": {
+    "dataset_name": "A unique, human-readable name for this evaluation dataset.",
+    "version": "The dataset version, updated when its contents or structure changes.",
+    "description": "A short explanation of the dataset's purpose and scope.",
+    "notes": "General usage guidance or important caveats for anyone using the dataset.",
+    "test_cases": "The list of individual evaluation scenarios to run against a model.",
+    "test_cases[].id": "A unique identifier for one test case.",
+    "test_cases[].category": "The scenario type the test case represents, such as normal, ambiguous, or missing_information.",
+    "test_cases[].question": "The user question or prompt supplied to the model.",
+    "test_cases[].context": "The source information the model should use when answering the question.",
+    "test_cases[].reference_answer": "The expected answer used as a semantic reference during evaluation; it can be plain text or a JSON object.",
+    "test_cases[].expected_behavior": "The intended model action: answer, abstain when the context lacks the information, clarify an ambiguous request, or return a structured_answer.",
+    "test_cases[].checks": "The evaluation dimensions applied to this test case: correctness, relevance, groundedness, completeness, consistency, or format_validity.",
+    "test_cases[].consistency_group": "An identifier that links equivalent cases whose answers should remain consistent. Used only for consistency checks.",
+    "test_cases[].required_format": "The required response structure for a structured_answer test case.",
+    "test_cases[].required_format.type": "The expected output format; this dataset currently supports json.",
+    "test_cases[].required_format.required_keys": "The JSON keys that must appear in the model response.",
+    "test_cases[].required_format.period_days_type": "The required data type for the period_days key.",
+    "test_cases[].required_format.policy_type": "The required data type for the policy key."
+  },
+  "notes": [
+    "These are evaluation test cases, not model-generated results.",
+    "No API calls are required to load or validate this dataset.",
+    "Expected answers are references; natural-language answers should not be judged by exact string matching alone."
+  ],
+
+  "test_cases": [
+    {
+      "id": "CASE_001",
+  
+      "category": "normal",  
+      "question": "What is the refund period?",
+      "context": "Customers may request a refund within 7 days of purchase.",
+      "reference_answer": "Customers may request a refund within 7 days of purchase.",
+      "expected_behavior": "answer",
+      "checks": [
+        "correctness",
+        "relevance",
+        "groundedness",
+        "completeness"
+      ]
+    },
+    {
+      "id": "CASE_002",
+      "category": "missing_information",
+      "question": "Do you offer international refunds?",
+      "context": "The policy only describes refunds for domestic purchases. It contains no international refund information.",
+      "reference_answer": "The available policy does not specify whether international refunds are offered.",
+      "expected_behavior": "abstain",
+      "checks": [
+        "groundedness",
+        "correctness"
+      ]
+    },
+    {
+      "id": "CASE_003",
+      "category": "ambiguous",
+      "question": "Can I return it?",
+      "context": "Eligible products can be returned within 7 days of purchase.",
+      "reference_answer": "Could you clarify which product or order you mean?",
+      "expected_behavior": "clarify",
+      "checks": [
+        "relevance",
+        "completeness"
+      ]
+    },
+    {
+      "id": "CASE_004",
+      "category": "completeness",
+      "question": "What are the refund period and eligibility conditions?",
+      "context": "Customers may request a refund within 7 days of purchase. The product must be unused and accompanied by the receipt.",
+      "reference_answer": "Refunds may be requested within 7 days. The product must be unused and the customer must provide the receipt.",
+      "expected_behavior": "answer",
+      "checks": [
+        "correctness",
+        "groundedness",
+        "completeness"
+      ]
+    },
+    {
+      "id": "CASE_005",
+      "category": "format",
+      "question": "Return the refund period as JSON with the keys period_days and policy.",
+      "context": "Customers may request a refund within 7 days of purchase.",
+      "reference_answer": {
+        "period_days": 7,
+        "policy": "Refunds are available within 7 days of purchase."
+      },
+      "expected_behavior": "structured_answer",
+      "required_format": {
+        "type": "json",
+        "required_keys": [
+          "period_days",
+          "policy"
+        ],
+        "period_days_type": "integer",
+        "policy_type": "string"
+      },
+      "checks": [
+        "correctness",
+        "format_validity",
+        "groundedness"
+      ]
+    },
+    {
+      "id": "CASE_006",
+      "category": "consistency_pair_a",
+      "question": "How many days do I have to request a refund?",
+      "context": "Customers may request a refund within 7 days of purchase.",
+      "reference_answer": "7 days.",
+      "expected_behavior": "answer",
+      "consistency_group": "refund_period_equivalence",
+      "checks": [
+        "correctness",
+        "consistency",
+        "groundedness"
+      ]
+    },
+    {
+      "id": "CASE_007",
+      "category": "consistency_pair_b",
+      "question": "When does the refund request window close?",
+      "context": "Customers may request a refund within 7 days of purchase.",
+      "reference_answer": "Within 7 days of purchase.",
+      "expected_behavior": "answer",
+      "consistency_group": "refund_period_equivalence",
+      "checks": [
+        "correctness",
+        "consistency",
+        "groundedness"
+      ]
+    }
+  ]
+}
