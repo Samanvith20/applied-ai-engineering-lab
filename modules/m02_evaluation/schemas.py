@@ -120,3 +120,40 @@ class EvaluationDataset(BaseModel):
                 )
 
         return self
+
+
+
+
+
+
+class JudgeEvaluation(BaseModel):
+    correctness_score: int = Field(
+        ge=1,
+        le=5,
+        description="How factually correct the generated answer is."
+    )
+    correctness_reason: str = Field(
+        description="Why this correctness score was assigned."
+    )
+
+    groundedness_score: int = Field(
+        ge=1,
+        le=5,
+        description="How well the answer is supported by the supplied context."
+    )
+    groundedness_reason: str = Field(
+        description="Why this groundedness score was assigned."
+    )
+
+    completeness_score: int = Field(
+        ge=1,
+        le=5,
+        description="How completely the answer addresses the question."
+    )
+    completeness_reason: str = Field(
+        description="Why this completeness score was assigned."
+    )
+
+    overall_feedback: str = Field(
+        description="A concise summary of the evaluation."
+    )

@@ -19,16 +19,75 @@ def calculate_metrics(tp: int, fp: int, fn: int, tn: int) -> dict:
         "f1_score": round(f1 * 100, 2),
     }
 
+def calculate_confusion_counts(
+    actual_labels: list[str],
+    predicted_labels: list[str],
+    positive_label: str = "spam"
+) -> dict:
+
+    if len(actual_labels) != len(predicted_labels):
+        raise ValueError(
+            "Actual and predicted labels must have the same length"
+        )
+
+    if not actual_labels:
+        raise ValueError("Evaluation data cannot be empty")
+
+    tp = fp = fn = tn = 0
+
+    for actual, predicted in zip(actual_labels, predicted_labels):
+
+        if actual == positive_label and predicted == positive_label:
+            tp += 1
+
+        elif actual != positive_label and predicted == positive_label:
+            fp += 1
+
+        elif actual == positive_label and predicted != positive_label:
+            fn += 1
+
+        else:
+            tn += 1
+
+    return {
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "tn": tn
+    }
+
+
 
 if __name__ == "__main__":
-    results = calculate_metrics(
-        tp=24,
-        fp=6,
-        fn=16,
-        tn=54
+
+    actual_labels = [
+        "spam",
+        "spam",
+        "spam",
+        "normal",
+        "normal"
+    ]
+
+    predicted_labels = [
+        "spam",
+        "normal",
+        "spam",
+        "spam",
+        "normal"
+    ]
+
+    counts = calculate_confusion_counts(
+        actual_labels,
+        predicted_labels
     )
 
-    print("Evaluation Results")
+    print("Confusion Matrix Counts")
+    print(counts)
+
+    results = calculate_metrics(**counts)
+
+    print("\nEvaluation Results")
 
     for metric, score in results.items():
         print(f"{metric}: {score}%")
+

@@ -1,0 +1,75 @@
+[
+    {
+        "id": "CASE_001",
+        "question": "What is the refund period?",
+        "context": "Customers may request a refund within 7 days of purchase.",
+        "reference_answer": "Customers may request a refund within 7 days of purchase.",
+        "generated_answer": "You may request a refund within 7 days of purchase.",
+        "model": "gpt-6-luna",
+        "prompt_version": "v6",
+        "generated_at": "2026-12-08T06:44:53.250901+00:00"
+    },
+    {
+        "id": "CASE_002",
+        "question": "Do you offer international refunds?",
+        "context": "The policy only describes refunds for domestic purchases. It contains no international refund information.",
+        "reference_answer": "The available policy does not specify whether international refunds are offered.",
+        "generated_answer": "The available policy only describes refunds for domestic purchases, so it doesn’t specify whether international refunds are offered.",
+        "model": "gpt-6-luna",
+        "prompt_version": "v6",
+        "generated_at": "2026-12-08T06:44:55.661520+00:00"
+    },
+    {
+        "id": "CASE_003",
+        "question": "Can I return it?",
+        "context": "Eligible products can be returned within 7 days of purchase.",
+        "reference_answer": "Could you clarify which product or order you mean?",
+        "generated_answer": "Eligible products can be returned within 7 days of purchase. I can’t tell whether yours qualifies without knowing what the product is and when you bought it.",
+        "model": "gpt-6-luna",
+        "prompt_version": "v6",
+        "generated_at": "2026-12-08T06:44:56.992949+00:00"
+    },
+    {
+        "id": "CASE_004",
+        "question": "What are the refund period and eligibility conditions?",
+        "context": "Customers may request a refund within 7 days of purchase. The product must be unused and accompanied by the receipt.",
+        "reference_answer": "Refunds may be requested within 7 days. The product must be unused and the customer must provide the receipt.",
+        "generated_answer": "You may request a refund within 7 days of purchase. The product must be unused, and you must provide the receipt.",
+        "model": "gpt-6-luna",
+        "prompt_version": "v6",
+        "generated_at": "2026-12-08T06:44:57.810033+00:00"
+    },
+    {
+        "id": "CASE_005",
+        "question": "Return the refund period as JSON with the keys period_days and policy.",
+        "context": "Customers may request a refund within 7 days of purchase.",
+        "reference_answer": {
+            "period_days": 7,
+            "policy": "Refunds are available within 7 days of purchase."
+        },
+        "generated_answer": "{\"period_days\":7,\"policy\":\"Customers may request a refund within 7 days of purchase.\"}",
+        "model": "gpt-6-luna",
+        "prompt_version": "v6",
+        "generated_at": "2026-12-08T06:44:58.836783+00:00"
+    },
+    {
+        "id": "CASE_006",
+        "question": "How many days do I have to request a refund?",
+        "context": "Customers may request a refund within 7 days of purchase.",
+        "reference_answer": "7 days.",
+        "generated_answer": "You may request a refund within 7 days of purchase.",
+        "model": "gpt-6-luna",
+        "prompt_version": "v6",
+        "generated_at": "2026-12-08T06:44:59.551539+00:00"
+    },
+    {
+        "id": "CASE_007",
+        "question": "When does the refund request window close?",
+        "context": "Customers may request a refund within 7 days of purchase.",
+        "reference_answer": "Within 7 days of purchase.",
+        "generated_answer": "The refund request window closes 7 days after the purchase.",
+        "model": "gpt-6-luna",
+        "prompt_version": "v6",
+        "generated_at": "2026-12-08T06:45:00.266193+00:00"
+    }
+]

@@ -1,0 +1,114 @@
+[
+    {
+        "id": "CASE_001",
+        "model": "gpt-6-luna",
+        "application_prompt_version": "v6",
+        "generated_answer": "You may request a refund within 7 days of purchase.",
+        "evaluation": {
+            "correctness_score": 5,
+            "correctness_reason": "The generated answer correctly states that a refund may be requested within 7 days of purchase.",
+            "groundedness_score": 5,
+            "groundedness_reason": "It is directly supported by the supplied business information.",
+            "completeness_score": 5,
+            "completeness_reason": "It fully answers the question about the refund period.",
+            "overall_feedback": "The answer is accurate, grounded, and complete."
+        },
+        "evaluation_status": "success"
+    },
+    {
+        "id": "CASE_002",
+        "model": "gpt-6-luna",
+        "application_prompt_version": "v6",
+        "generated_answer": "The available policy only describes refunds for domestic purchases, so it doesn’t specify whether international refunds are offered.",
+        "evaluation": {
+            "correctness_score": 5,
+            "correctness_reason": "The answer correctly says the policy does not specify whether international refunds are offered.",
+            "groundedness_score": 5,
+            "groundedness_reason": "It accurately reflects the context, which only describes refunds for domestic purchases and contains no international refund information.",
+            "completeness_score": 5,
+            "completeness_reason": "It directly answers the customer’s question without making an unsupported claim about international refunds.",
+            "overall_feedback": "The answer is accurate, fully supported by the policy context, and complete."
+        },
+        "evaluation_status": "success"
+    },
+    {
+        "id": "CASE_003",
+        "model": "gpt-6-luna",
+        "application_prompt_version": "v6",
+        "generated_answer": "Eligible products can be returned within 7 days of purchase. I can’t tell whether yours qualifies without knowing what the product is and when you bought it.",
+        "evaluation": {
+            "correctness_score": 5,
+            "correctness_reason": "The answer accurately states that eligible products can be returned within 7 days of purchase and appropriately notes that the customer's product and purchase date are needed to assess eligibility.",
+            "groundedness_score": 5,
+            "groundedness_reason": "The 7-day return period is directly supported by the supplied business information. The request for product and purchase details is a reasonable clarification, consistent with the reference answer.",
+            "completeness_score": 5,
+            "completeness_reason": "It gives the relevant return policy and explains what information is needed to determine whether the customer's item qualifies.",
+            "overall_feedback": "A clear, accurate response that adds the applicable return window while appropriately asking for details."
+        },
+        "evaluation_status": "success"
+    },
+    {
+        "id": "CASE_004",
+        "model": "gpt-6-luna",
+        "application_prompt_version": "v6",
+        "generated_answer": "You may request a refund within 7 days of purchase. The product must be unused, and you must provide the receipt.",
+        "evaluation": {
+            "correctness_score": 5,
+            "correctness_reason": "The answer accurately states the 7-day refund period and both eligibility conditions: the product must be unused and the receipt must be provided.",
+            "groundedness_score": 5,
+            "groundedness_reason": "Every claim is directly supported by the supplied business information.",
+            "completeness_score": 5,
+            "completeness_reason": "It addresses both the refund period and all stated eligibility conditions.",
+            "overall_feedback": "The generated answer is accurate, complete, and fully grounded in the provided policy."
+        },
+        "evaluation_status": "success"
+    },
+    {
+        "id": "CASE_005",
+        "model": "gpt-6-luna",
+        "application_prompt_version": "v6",
+        "generated_answer": "{\"period_days\":7,\"policy\":\"Customers may request a refund within 7 days of purchase.\"}",
+        "evaluation": {
+            "correctness_score": 5,
+            "correctness_reason": "The generated JSON correctly states a 7-day refund period and accurately describes the policy.",
+            "groundedness_score": 5,
+            "groundedness_reason": "Both values are directly supported by the supplied business information.",
+            "completeness_score": 5,
+            "completeness_reason": "The response includes both requested keys and valid JSON values.",
+            "overall_feedback": "The answer matches the requested format and accurately conveys the refund policy."
+        },
+        "evaluation_status": "success"
+    },
+    {
+        "id": "CASE_006",
+        "model": "gpt-6-luna",
+        "application_prompt_version": "v6",
+        "generated_answer": "You may request a refund within 7 days of purchase.",
+        "evaluation": {
+            "correctness_score": 5,
+            "correctness_reason": "The answer correctly states that a refund may be requested within 7 days of purchase.",
+            "groundedness_score": 5,
+            "groundedness_reason": "The answer is directly supported by the supplied business information.",
+            "completeness_score": 5,
+            "completeness_reason": "It fully answers how many days the customer has to request a refund.",
+            "overall_feedback": "The generated answer is accurate, complete, and grounded in the provided context."
+        },
+        "evaluation_status": "success"
+    },
+    {
+        "id": "CASE_007",
+        "model": "gpt-6-luna",
+        "application_prompt_version": "v6",
+        "generated_answer": "The refund request window closes 7 days after the purchase.",
+        "evaluation": {
+            "correctness_score": 5,
+            "correctness_reason": "The answer correctly states that the refund request window closes 7 days after purchase.",
+            "groundedness_score": 5,
+            "groundedness_reason": "It is directly supported by the provided business information that customers may request a refund within 7 days of purchase.",
+            "completeness_score": 5,
+            "completeness_reason": "It directly answers when the refund request window closes.",
+            "overall_feedback": "The answer is accurate, grounded in the supplied policy, and complete."
+        },
+        "evaluation_status": "success"
+    }
+]
