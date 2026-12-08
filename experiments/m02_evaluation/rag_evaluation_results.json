@@ -1,0 +1,120 @@
+[
+    {
+        "id": "RAG_001",
+        "question": "What is the refund period?",
+        "retrieved_documents": [
+            {
+                "source": "refund_policy.txt",
+                "distance": 0.4303550124168396
+            },
+            {
+                "source": "return_eligibility.txt",
+                "distance": 0.6198040843009949
+            },
+            {
+                "source": "shipping_policy.txt",
+                "distance": 0.758450984954834
+            }
+        ],
+        "retrieval_evaluation": {
+            "retrieved_sources": [
+                "refund_policy.txt",
+                "return_eligibility.txt",
+                "shipping_policy.txt"
+            ],
+            "relevant_retrieved": [
+                "refund_policy.txt"
+            ],
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0
+        },
+        "generated_answer": "You may request a refund within 7 days of purchase.",
+        "generation_evaluation": {
+            "faithfulness_score": 5,
+            "faithfulness_reason": "The answer accurately states that customers may request a refund within 7 days of purchase, as specified in the retrieved context.",
+            "answer_relevancy_score": 5,
+            "answer_relevancy_reason": "The answer directly and completely addresses the question about the refund period.",
+            "overall_feedback": "The answer is fully supported by the context and directly answers the customer’s question."
+        },
+        "status": "success"
+    },
+    {
+        "id": "RAG_002",
+        "question": "What are the return eligibility conditions?",
+        "retrieved_documents": [
+            {
+                "source": "return_eligibility.txt",
+                "distance": 0.3949075937271118
+            },
+            {
+                "source": "refund_policy.txt",
+                "distance": 0.7694774866104126
+            },
+            {
+                "source": "shipping_policy.txt",
+                "distance": 0.9063481092453003
+            }
+        ],
+        "retrieval_evaluation": {
+            "retrieved_sources": [
+                "return_eligibility.txt",
+                "refund_policy.txt",
+                "shipping_policy.txt"
+            ],
+            "relevant_retrieved": [
+                "return_eligibility.txt"
+            ],
+            "precision_at_k": 0.3333,
+            "recall_at_k": 1.0
+        },
+        "generated_answer": "To be eligible for a return, the product must be unused and accompanied by a valid purchase receipt.",
+        "generation_evaluation": {
+            "faithfulness_score": 5,
+            "faithfulness_reason": "The answer accurately states both return eligibility conditions from the retrieved context: the product must be unused and accompanied by a valid purchase receipt.",
+            "answer_relevancy_score": 5,
+            "answer_relevancy_reason": "It directly answers the question about return eligibility without adding unrelated information.",
+            "overall_feedback": "The answer is fully supported by the retrieved context and directly addresses the customer’s question."
+        },
+        "status": "success"
+    },
+    {
+        "id": "RAG_003",
+        "question": "What is the refund period and eligibility?",
+        "retrieved_documents": [
+            {
+                "source": "return_eligibility.txt",
+                "distance": 0.49026989936828613
+            },
+            {
+                "source": "refund_policy.txt",
+                "distance": 0.5021644234657288
+            },
+            {
+                "source": "shipping_policy.txt",
+                "distance": 0.8268685340881348
+            }
+        ],
+        "retrieval_evaluation": {
+            "retrieved_sources": [
+                "return_eligibility.txt",
+                "refund_policy.txt",
+                "shipping_policy.txt"
+            ],
+            "relevant_retrieved": [
+                "return_eligibility.txt",
+                "refund_policy.txt"
+            ],
+            "precision_at_k": 0.6667,
+            "recall_at_k": 1.0
+        },
+        "generated_answer": "You may request a refund within 7 days of purchase. To be eligible for a return, the product must be unused and accompanied by a valid purchase receipt.",
+        "generation_evaluation": {
+            "faithfulness_score": 5,
+            "faithfulness_reason": "Both claims are directly supported by the retrieved context: refunds may be requested within 7 days of purchase, and products must be unused and accompanied by a valid purchase receipt.",
+            "answer_relevancy_score": 5,
+            "answer_relevancy_reason": "The answer directly addresses both parts of the question: the refund period and the eligibility requirements.",
+            "overall_feedback": "The answer is fully supported by the context and directly relevant to the customer's question."
+        },
+        "status": "success"
+    }
+]

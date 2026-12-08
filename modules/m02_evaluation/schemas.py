@@ -157,3 +157,14 @@ class JudgeEvaluation(BaseModel):
     overall_feedback: str = Field(
         description="A concise summary of the evaluation."
     )
+
+
+
+class RAGJudgeEvaluation(BaseModel):
+    faithfulness_score: int = Field(ge=1, le=5)
+    faithfulness_reason: str
+
+    answer_relevancy_score: int = Field(ge=1, le=5)
+    answer_relevancy_reason: str
+
+    overall_feedback: str

@@ -19,6 +19,39 @@ def calculate_metrics(tp: int, fp: int, fn: int, tn: int) -> dict:
         "f1_score": round(f1 * 100, 2),
     }
 
+
+def calculate_retrieval_metrics(
+    retrieved_documents: list[dict],
+    relevant_documents: list[str],
+) -> dict:
+    """Calculate Precision@K and Recall@K from retrieved document metadata."""
+    retrieved_sources = [
+        document["metadata"]["source"]
+        for document in retrieved_documents
+    ]
+
+    relevant_retrieved = [
+        source
+        for source in retrieved_sources
+        if source in relevant_documents
+    ]
+
+    precision = (
+        len(relevant_retrieved) / len(retrieved_sources)
+        if retrieved_sources else 0
+    )
+    recall = (
+        len(set(relevant_retrieved)) / len(set(relevant_documents))
+        if relevant_documents else 0
+    )
+
+    return {
+        "retrieved_sources": retrieved_sources,
+        "relevant_retrieved": relevant_retrieved,
+        "precision_at_k": round(precision, 4),
+        "recall_at_k": round(recall, 4),
+    }
+
 def calculate_confusion_counts(
     actual_labels: list[str],
     predicted_labels: list[str],

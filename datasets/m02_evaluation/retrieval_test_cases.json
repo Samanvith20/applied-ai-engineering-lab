@@ -1,0 +1,29 @@
+
+{
+  "dataset_name": "m02_rag_retrieval_eval",
+  "version": "1.0",
+  "test_cases": [
+    {
+      "id": "RAG_001",
+      "question": "What is the refund period?",
+      "relevant_documents": [
+        "refund_policy.txt"
+      ]
+    },
+    {
+      "id": "RAG_002",
+      "question": "What are the return eligibility conditions?",
+      "relevant_documents": [
+        "return_eligibility.txt"
+      ]
+    },
+    {
+      "id": "RAG_003",
+      "question": "What is the refund period and eligibility?",
+      "relevant_documents": [
+        "refund_policy.txt",
+        "return_eligibility.txt"
+      ]
+    }
+  ]
+}
